@@ -1,0 +1,57 @@
+Changes from the audit archive (erdos936_complete_deliverable, 2026-12-12)
+
+The files in lean/ and audit/ come from the audit archive. Paths inside the
+audit documents are relative to the project folder lean/.
+
+1. Layout. The archive folder erdos936/ is split here. The Lean project
+   (sources, lakefile.lean, lake-manifest.json, lean-toolchain, scripts/,
+   refs/) is in lean/. The documents and logs are in audit/. lakefile.lean,
+   lake-manifest.json, lean-toolchain, the scripts and the files in refs/ are
+   unchanged. The scripts place their checkouts of openai/math and
+   formal-conjectures next to the project folder, that is, at the top of this
+   repository. .gitignore excludes both folders.
+
+2. Three Lean files have a one-line edit in the license comment at the top
+   and no other change:
+   - lean/Erdos936/Main.lean, line 3
+   - lean/Erdos936/Reduction.lean, line 3
+   - lean/Erdos936/StatementCheck.lean, line 2
+   The copyright holder named in that line is now "Excession". No line was
+   added or removed, so line numbers in the logs still match. The recorded
+   builds ran on the files before this edit. Lean ignores comments, but the
+   build was not run again after the edit.
+   lean/Erdos936.lean and lean/FormalConjecturesForMathlib/Data/Nat/Full.lean
+   are unchanged.
+
+3. Logs. Four logs and their exit codes are kept, under shorter names:
+   - logs/build_erdos936.log         -> audit/logs/first_build.log
+   - logs/clean_rebuild_erdos936.log -> audit/logs/clean_rebuild.log
+   - logs/print_axioms.log           -> audit/logs/print_axioms.log
+   - logs/upstream_equivalence.log   -> audit/logs/upstream_equivalence.log
+   In first_build.log (two lines) and clean_rebuild.log (one line), the
+   absolute path of the build folder was replaced by <workdir>. Nothing else
+   in the logs was changed. first_build.log includes two failed attempts at
+   Erdos936/StatementCheck.lean before the build that passed; they are left
+   in.
+
+4. Documents.
+   - docs/STATEMENT_COMPARISON.md -> audit/STATEMENT_COMPARISON.md, unchanged.
+   - docs/LIMITATIONS.md -> audit/LIMITATIONS.md. One sentence in item 3 was
+     reworded. The archive said that OpenAI's theorem "has passed ...
+     Comparator verification" and called the release "the 379-family
+     release". Neither statement could be confirmed, so both were removed.
+   - VERSIONS_AND_COMMITS.md -> audit/VERSIONS.md. Section 4, which described
+     the hardware of the build machine, was removed.
+   - docs/ATTRIBUTION_AND_PRIOR_ART.md -> audit/PRIOR_WORK.md. Sections 1
+     and 4 were rewritten: a separate search found earlier conditional
+     formalizations that the archive did not list. PRIOR_WORK.md says which
+     statements come from the archive and were not checked again.
+
+5. Not carried over: the archive's README.md and SHA256SUMS.txt. The file
+   SHA256SUMS at the top of this repository replaces the archive's list.
+
+6. Added: lean/LICENSE-Apache-2.0.txt, the Apache 2.0 license text, copied
+   from openai/math at commit 0a7d702ba75db81ba09de7600adeefcd637588c1.
+
+This copy uses normalized timestamps and omits the ownership metadata of the
+archive.

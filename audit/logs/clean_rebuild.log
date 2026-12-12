@@ -1,0 +1,50 @@
+Clean directory rebuild started at 2026-12-12T19:52:32+00:00 in <workdir>/erdos936
+Confirming zero pre-existing Erdos936 / FormalConjecturesForMathlib .olean artifacts:
+✔ [9493/9498] Built FormalConjecturesForMathlib.Data.Nat.Full (14s)
+✔ [9494/9498] Built Erdos936.Reduction (24s)
+✔ [9495/9498] Built Erdos936.Main (8.3s)
+ℹ [9496/9498] Built Erdos936.StatementCheck (14s)
+info: Erdos936/StatementCheck.lean:109:0: 'Erdos936.erdos_936.variants.two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:110:0: 'Erdos936.erdos_936.variants.two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:111:0: 'Erdos936.erdos_936.variants.factorial_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:112:0: 'Erdos936.erdos_936.variants.factorial_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:115:0: Verified axiom footprint for Erdos936.erdos_936.variants.two_pow_add_one: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:115:0: Verified axiom footprint for Erdos936.erdos_936.variants.two_pow_sub_one: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:115:0: Verified axiom footprint for Erdos936.erdos_936.variants.factorial_add_one: [propext, Classical.choice, Quot.sound]
+info: Erdos936/StatementCheck.lean:115:0: Verified axiom footprint for Erdos936.erdos_936.variants.factorial_sub_one: [propext, Classical.choice, Quot.sound]
+✔ [9497/9498] Built Erdos936 (7.6s)
+Build completed successfully (9498 jobs).
+OAI.NumberTheory.ABC.Effective.log_radical_bound : ∀ (η : ℝ),
+  0 < η →
+    η < 1 / 2 →
+      ∀ (a b c : ℕ),
+        0 < a →
+          0 < b →
+            a + b = c →
+              a.Coprime b →
+                ↑(OAI.NumberTheory.ABC.Effective.heightThreshold η) ≤ Real.log ↑c →
+                  (1 - η) * Real.log ↑c < Real.log ↑(OAI.NumberTheory.ABC.radical (a * b * c))
+'OAI.NumberTheory.ABC.Effective.log_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos936.erdos_936.variants.two_pow_add_one : Erdos936.EventuallyNotPowerful fun x => 2 ^ x + 1
+'Erdos936.erdos_936.variants.two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos936.erdos_936.variants.two_pow_sub_one : Erdos936.EventuallyNotPowerful fun x => 2 ^ x - 1
+'Erdos936.erdos_936.variants.two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos936.erdos_936.variants.factorial_add_one : Erdos936.EventuallyNotPowerful fun x => x.factorial + 1
+'Erdos936.erdos_936.variants.factorial_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos936.erdos_936.variants.factorial_sub_one : Erdos936.EventuallyNotPowerful fun x => x.factorial - 1
+'Erdos936.erdos_936.variants.factorial_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking kernel definitional equivalence against upstream 936.lean (SHA-256: 89cd34cc0590a9e247d156eb56ffefe47dabc1a221b62077ca016981028b34a0)...
+'_private.scripts.«.upstream_equiv_F9nMoA».0.upstream_two_pow_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scripts.«.upstream_equiv_F9nMoA».0.upstream_two_pow_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scripts.«.upstream_equiv_F9nMoA».0.upstream_factorial_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scripts.«.upstream_equiv_F9nMoA».0.upstream_factorial_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Upstream statement equivalence verified by Lean kernel.
+Clean directory rebuild completed at 2026-12-12T19:56:17+00:00

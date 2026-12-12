@@ -1,0 +1,22 @@
+# Checkouts made by lean/scripts/reproduce.sh
+/openai-math/
+/formal-conjectures/
+
+# Lean and Lake build output
+.lake/
+build/
+*.olean
+*.ilean
+
+# LaTeX build output
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS files
+.DS_Store
+
+# Keep the recorded logs
+!audit/logs/*.log

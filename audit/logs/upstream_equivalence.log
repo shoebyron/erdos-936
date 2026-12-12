@@ -1,0 +1,14 @@
+Checking kernel definitional equivalence against upstream 936.lean (SHA-256: 89cd34cc0590a9e247d156eb56ffefe47dabc1a221b62077ca016981028b34a0)...
+'_private.scripts.«.upstream_equiv_4oms1V».0.upstream_two_pow_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scripts.«.upstream_equiv_4oms1V».0.upstream_two_pow_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scripts.«.upstream_equiv_4oms1V».0.upstream_factorial_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scripts.«.upstream_equiv_4oms1V».0.upstream_factorial_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Upstream statement equivalence verified by Lean kernel.

@@ -1,0 +1,247 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Erdos Problem 936: powerful values of 2\textasciicircum n +- 1 and n! +- 1},pdfauthor={Excession}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\rad}{\operatorname{rad}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.}\makeatother
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\title[Erd\H{o}s Problem 936]{Erd\H{o}s Problem 936: powerful values of \(2^n \pm 1\) and \(n! \pm 1\)}
+\author{}
+\address{Excession}
+\urladdr{https://exsn.org}
+\date{December 2026}
+\subjclass[2020]{Primary 11N25; Secondary 11D61, 11B65, 68V15}
+\keywords{Powerful numbers, abc conjecture, factorials, Brocard's problem, Erd\H{o}s problems, formal verification}
+
+\begin{abstract}
+Erd\H{o}s asked whether \(2^n \pm 1\) and \(n! \pm 1\) are powerful for only finitely many \(n\). Cushing and Pascoe, and CrowdMath, showed that the answer is yes if the \(abc\) conjecture holds. On 12 December 2026 OpenAI released a proof of an effective \(abc\) inequality together with a formalization in Lean. We join the two. An elementary reduction, also formalized in Lean, derives all four finiteness statements from OpenAI's theorem, so that the four formal statements of Erd\H{o}s Problem~936 in the Formal Conjectures library become theorems with no hypothesis, depending only on the three standard axioms of Lean. This resolves Problem~936 in the affirmative. To our knowledge it is the first proof of these statements that does not assume \(abc\). The reduction uses OpenAI's inequality at one fixed exponent and treats both signs and both families with a single lemma on integers adjacent to a number with a small radical.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A positive integer \(m\) is \emph{powerful} if \(p^2 \mid m\) for every prime \(p\) dividing \(m\). Erd\H{o}s \cite[p.~32]{Er76} asked whether \(2^n \pm 1\) and \(n! \pm 1\) are powerful for only finitely many \(n\). This is Problem~936 in Bloom's collection \cite{EP936}.
+
+\begin{theorem}\label{thm:main}
+Each of the following holds for all but finitely many positive integers \(n\).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em]
+\item \(2^n + 1\) is not powerful.
+\item \(2^n - 1\) is not powerful.
+\item \(n! + 1\) is not powerful.
+\item \(n! - 1\) is not powerful.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} answers all four questions of Problem~936 in the affirmative, and it is not conditional. Its proof has two parts. The first is an effective \(abc\) inequality, Theorem~\ref{thm:oai} below, which OpenAI released on 12 December 2026 with a proof formalized in Lean \cite{OAI26}. The second is an elementary reduction, given in Section~\ref{sec:reduction} and also formalized in Lean. The two formalizations are compiled together. Lean then reports that the four statements of Problem~936 in the Formal Conjectures library \cite{FC}, which were recorded there as open, depend on no axiom other than the three standard axioms of Lean. Section~\ref{sec:verification} describes the project, the comparison with the published statements, and what was and was not checked.
+
+The manuscripts in \cite{OAI26} have not been refereed. The formal proof of Theorem~\ref{thm:main} does not rest on a reading of those manuscripts. It rests on the Lean kernel accepting OpenAI's formalization of Theorem~\ref{thm:oai} and our reduction.
+
+\subsection*{Earlier work}
+The link between Problem~936 and the \(abc\) conjecture is not new. Cushing and Pascoe \cite[Theorem~4.1]{CP16} proved, assuming \(abc\), that for each fixed \(k \ge 0\) there are only finitely many \(n\) and powerful \(x\) with \(|x - n!| \le k\). This contains parts (3) and (4). They posed the corresponding statement for \(2^n + 1\) as a problem. CrowdMath \cite[Section~2]{Cr20} solved it, again assuming \(abc\). The problem page \cite{EP936} records both results, the second as an affirmative answer for \(2^n \pm 1\).
+
+Several Lean formalizations of these conditional results were public before this paper. A package by baobingzhang \cite{Bao26} and a contribution by senamakel \cite{Sen26} each derive all four formal statements from the statement of the \(abc\) conjecture in the Formal Conjectures library. Svyable \cite{Svy26} derives them from \(abc\) at the single exponent \(1/2\), and describes the result as waiting for an effective \(abc\) theorem. Contributors to the Left to Solve repository \cite{LtS} proved conditional reductions for single statements and some elementary steps. A status record by Prizmic \cite{Pri26}, dated 8 December 2026, lists Problem~936 among the Erd\H{o}s problems that a proof of \(abc\) would settle. That record was written with respect to an announcement whose proofs had not been released, and it states that nothing in its list is unconditional.
+
+\subsection*{This paper}
+What is new here is the completed proof. Theorem~\ref{thm:main} is derived from a theorem that has a proof, and the whole chain, from the three axioms of Lean through OpenAI's formalization to the published formal statements of Problem~936, is in one compiled project. A search on 12 December 2026 found no earlier proof of any of the four statements that does not assume \(abc\), formal or informal. To our knowledge this is the first. The release notes of \cite{OAI26} do not mention Problem~936.
+
+The reduction itself is short, and its ideas are those of \cite{CP16,Cr20}. Three points distinguish it from the earlier formalizations.
+\begin{itemize}[leftmargin=2em]
+\item It is written against the theorem that OpenAI proved. Theorem~\ref{thm:oai} is a strict inequality above an explicit threshold, with no multiplicative constant and no exceptional set. The reduction uses it in that form and at the single value \(\eta = 1/4\).
+\item One statement, Proposition~\ref{prop:adjacent}, gives all four parts. If \(M\) is large and \(\rad(M)^4 \le M\), then neither \(M + 1\) nor \(M - 1\) is powerful. The two families enter only through the verification that \(\rad(2^n)^4 \le 2^n\) and \(\rad(n!)^4 \le n!\) for large \(n\).
+\item The formal statements are compared with the published ones by Lean, not by eye: the proved theorems are shown to inhabit the types of the upstream declarations, and the filter formulation is shown equivalent to finiteness of the set of positive \(n\) concerned.
+\end{itemize}
+
+\section{The effective \texorpdfstring{\(abc\)}{abc} inequality}\label{sec:abc}
+
+For a positive integer \(m\), write \(\rad(m)\) for the product of the distinct primes dividing \(m\). For real \(\eta > 0\) define
+\[
+  s(\eta) = 2^{\lceil 64000/\eta \rceil}, \qquad k(\eta) = 2^{\,s(\eta)^{50}}, \qquad H(\eta) = 2^{\,k(\eta)^{3}}.
+\]
+
+\begin{theorem}[OpenAI \cite{OAI26}]\label{thm:oai}
+Let \(0 < \eta < 1/2\). Let \(a\) and \(b\) be coprime positive integers and put \(c = a + b\). If \(\log c \ge H(\eta)\), then
+\[
+  (1 - \eta) \log c < \log \rad(abc).
+\]
+\end{theorem}
+
+In the Lean library of \cite{OAI26} this is the theorem \lean{OAI.NumberTheory.ABC.Effective.log_radical_bound}, and \(H\) is \lean{heightThreshold}. The source file attributes the constants to Theorem~A, and the inequality to the two-dimensional positive integer case of Theorem~B, of a manuscript that it calls \emph{Effective abc and exceptional hypersurfaces for higher sums}. The scope note of the release for this family of results lists the manuscript \emph{The abc conjecture}. Theorem~\ref{thm:oai} is all that we use from \cite{OAI26}.
+
+For \(c \ge e^{H(\eta)}\) the inequality reads \(c < \rad(abc)^{1/(1-\eta)}\). This is the \(abc\) inequality with exponent \(1 + \varepsilon\), where \(\varepsilon = \eta/(1-\eta)\), and with constant one.
+
+\section{The reduction}\label{sec:reduction}
+
+\begin{lemma}\label{lem:powerful}
+If \(y\) is a powerful positive integer, then \(\rad(y)^2 \mid y\). In particular \(\rad(y)^2 \le y\).
+\end{lemma}
+
+\begin{proof}
+Write \(y = \prod_{p \mid y} p^{v_p}\). Each \(v_p\) is at least \(2\), so \(\prod_{p \mid y} p^2\) divides \(y\).
+\end{proof}
+
+\begin{lemma}\label{lem:submult}
+For positive integers \(u\) and \(v\), \(\rad(uv) \le \rad(u)\rad(v)\).
+\end{lemma}
+
+\begin{proof}
+The primes dividing \(uv\) are those dividing \(u\) or \(v\). The product \(\rad(u)\rad(v)\) equals \(\rad(uv)\) times the product of the primes dividing both.
+\end{proof}
+
+Put
+\[
+  N_0 = \bigl\lceil e^{H(1/4)} \bigr\rceil + 3 .
+\]
+
+\begin{proposition}\label{prop:adjacent}
+Let \(M \ge N_0\) be an integer with \(\rad(M)^4 \le M\). Then neither \(M + 1\) nor \(M - 1\) is powerful.
+\end{proposition}
+
+\begin{proof}
+Let \(Y\) be \(M + 1\) or \(M - 1\), and suppose that \(Y\) is powerful. Since \(M \ge 3\), \(Y\) is positive. If \(Y = M + 1\), take \((a, b, c) = (M, 1, M + 1)\). If \(Y = M - 1\), take \((a, b, c) = (M - 1, 1, M)\). In both cases \(a\) and \(b\) are coprime positive integers, \(a + b = c\), \(abc = MY\), and \(c = \max(M, Y) \ge M\). By Lemmas~\ref{lem:submult} and~\ref{lem:powerful} and the hypothesis on \(M\),
+\[
+  \rad(abc)^4 \le \rad(M)^4 \bigl(\rad(Y)^2\bigr)^2 \le M Y^2 \le c^3 .
+\]
+Hence \(4 \log \rad(abc) \le 3 \log c\). On the other hand \(c \ge M \ge N_0 \ge e^{H(1/4)}\), so \(\log c \ge H(1/4)\), and Theorem~\ref{thm:oai} with \(\eta = 1/4\) gives \(3 \log c < 4 \log \rad(abc)\). This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+For \(n \ge 4\), \(\rad(2^n)^4 \le 2^n\).
+\end{lemma}
+
+\begin{proof}
+\(\rad(2^n) = 2\) for \(n \ge 1\), and \(2^4 \le 2^n\) for \(n \ge 4\).
+\end{proof}
+
+\begin{lemma}\label{lem:factorial}
+For \(n \ge 131072\), \(\rad(n!)^4 \le n!\).
+\end{lemma}
+
+\begin{proof}
+The primes dividing \(n!\) are the primes up to \(n\), so \(\rad(n!)\) is the product of the primes up to \(n\). This product is at most \(4^n\), by the classical bound for the primorial. Hence \(\rad(n!)^4 \le 256^n\).
+
+For all integers \(k, d \ge 0\) we have \(k^d \le (k + d)!\), by induction on \(d\): the step multiplies the left side by \(k\) and the right side by \(k + d + 1\). Take \(k = 65536 = 256^2\) and \(d = n - 65536\). Since \(n \ge 131072\), we have \(n \le 2d\), and so
+\[
+  256^n \le 256^{2d} = 65536^{d} \le (65536 + d)! = n! . \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(n \ge \max(4, N_0)\) and put \(M = 2^n\). Then \(M \ge n \ge N_0\), and \(\rad(M)^4 \le M\) by Lemma~\ref{lem:two}. Proposition~\ref{prop:adjacent} gives parts (1) and (2). Let \(n \ge \max(131072, N_0)\) and put \(M = n!\). Then \(M \ge n \ge N_0\), and \(\rad(M)^4 \le M\) by Lemma~\ref{lem:factorial}. Proposition~\ref{prop:adjacent} gives parts (3) and (4).
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Size of the threshold]\label{rem:threshold}
+The proof shows that no \(n \ge \max(131072, N_0)\) is exceptional for any of the four parts. Here \(\log N_0\) is about \(H(1/4) = 2^{k^3}\) with \(k = 2^{s^{50}}\) and \(s = 2^{256000}\). The bound is explicit, but far beyond any search. Theorem~\ref{thm:main} is therefore a finiteness statement. It does not determine the exceptional \(n\). Small examples are \(2^3 + 1 = 3^2\), \(4! + 1 = 5^2\), \(5! + 1 = 11^2\) and \(7! + 1 = 71^2\), together with the trivial values \(2^1 - 1 = 1\) and \(2! - 1 = 1\). We do not claim that this list is complete.
+\end{remark}
+
+\begin{remark}[Brocard's problem]\label{rem:brocard}
+A square is powerful. Part~(3) therefore implies that the equation \(n! + 1 = m^2\) of Brocard and Ramanujan has only finitely many solutions. Overholt \cite{Ove93} derived this finiteness from a weak form of Szpiro's conjecture, which follows from \(abc\). The complete list of solutions remains unknown, for the reason given in Remark~\ref{rem:threshold}. This consequence is not stated separately in the Lean project.
+\end{remark}
+
+\begin{remark}[Conventions of the formal statement]\label{rem:conventions}
+In the Formal Conjectures library a natural number \(m\) is powerful if \(p^2 \mid m\) for every \(p\) in the set of prime factors of \(m\). Under this definition \(0\) and \(1\) are powerful, and subtraction on natural numbers is truncated, so that \(2^0 - 1\), \(0! - 1\) and \(1! - 1\) are \(0\). The published statements say that \(a(n)\) is eventually not powerful as \(n \to \infty\). This is equivalent to finiteness of the set of positive \(n\) with \(a(n)\) powerful, and the project proves the equivalence. For positive \(m\) the formal definition agrees with the one in the Introduction.
+\end{remark}
+
+\section{Verification and availability}\label{sec:verification}
+
+\subsection{Formalization}
+The result is accompanied by a Lean~4 project. It pins Lean \lean{4.34.1}, Mathlib at commit \lean{d13f23b}, and the Lean library of \cite{OAI26} at commit \lean{0a7d702}. That library is not copied into the project: the build script fetches it at the pinned commit and compiles the modules needed for Theorem~\ref{thm:oai} from source, unchanged. The project adds three modules.
+\begin{itemize}[leftmargin=2em]
+\item \lean{Erdos936/Reduction.lean}: Section~\ref{sec:reduction}, with OpenAI's inequality as an explicit hypothesis. From the library of \cite{OAI26} it imports only the statement of that inequality. Lemma~\ref{lem:powerful} is \lean{powerful_radical_sq_dvd}, Lemma~\ref{lem:submult} is \lean{radical_mul_le}, Proposition~\ref{prop:adjacent} is \lean{adjacent_not_powerful_of_log_radical_bound}, and Lemmas~\ref{lem:two} and~\ref{lem:factorial} are \lean{radical_two_pow_fourth_le} and \lean{radical_factorial_fourth_le_factorial}. The threshold \(N_0\) is \lean{abcThreshold}.
+\item \lean{Erdos936/Main.lean}: Theorem~\ref{thm:main}. It imports OpenAI's proof and discharges the hypothesis. The four theorems are \lean{erdos_936.variants.two_pow_add_one}, \lean{erdos_936.variants.two_pow_sub_one}, \lean{erdos_936.variants.factorial_add_one} and \lean{erdos_936.variants.factorial_sub_one}, in the namespace \lean{Erdos936}.
+\item \lean{Erdos936/StatementCheck.lean}: the equivalence in Remark~\ref{rem:conventions}, the four corollaries stated as finiteness of the set of positive \(n\) concerned, and a check that stops the build if any of the four theorems depends on an axiom other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+\end{itemize}
+The proof of \lean{powerful_radical_sq_dvd} adapts an argument from two contributions to the Left to Solve repository \cite{LtS}, as its docstring records.
+
+\subsection{Comparison with the published statements}
+The definitions \lean{Nat.Full} and \lean{Nat.Powerful} are in a file copied unchanged from the Formal Conjectures library \cite{FC} at commit \lean{9bc65da}. The definition \lean{EventuallyNotPowerful} and the four statements are copied from the file for Problem~936 at the same commit. That repository pins Lean \lean{4.33.1}, so its problem file cannot be imported directly. Instead, a script takes the upstream problem file, removes its utility import and its category attributes, renames its namespace, and turns each unproved theorem into a definition of its statement. Lean then checks that each of these statements equals the corresponding statement of this project by reflexivity, and that the proved theorems inhabit them. The comparison took place on Lean \lean{4.34.1}.
+
+\subsection{Audit}
+The logs included with the project record the following. The first build compiled the modules of \cite{OAI26} from source and ended, after two failed attempts at the module \lean{StatementCheck}, with exit code zero and 9498 jobs. A second build, from a folder with no compiled files of the three new modules, ended with exit code zero. Lean reported the three standard axioms, and no others, for OpenAI's theorem and for each of the four theorems of this project. The comparison script ended with exit code zero. No replay with an external kernel checker was made.
+
+A separate check of the released files found the following. The three new modules contain no \lean{sorry}, no added axiom and no \lean{native_decide}. The pinned commit of \cite{OAI26} exists and was the head of its main branch on 12 December 2026; the statement of \lean{log_radical_bound} and the definitions of \lean{radical} and \lean{heightThreshold} there are as in Section~\ref{sec:abc}. The two reference files are byte-identical to the Formal Conjectures files at the pinned commit. That check did not repeat the build. After the recorded builds, one line of the license comment in each of the three new modules was edited; the build was not run again after that edit.
+
+\subsection{Availability}
+The Lean project, the build and comparison scripts, the logs, a list of earlier work, and checksums are available at \url{https://github.com/shoebyron/erdos-936}.
+
+\section*{Use of AI tools}
+The mathematical content of this paper, namely Theorem~\ref{thm:main} and its proof, and the Lean formalization, was generated by Gemini 4 Carbon (Google). The proof uses Theorem~\ref{thm:oai}, which is due to OpenAI \cite{OAI26}. The formalization imports OpenAI's formalization of that theorem and adapts the earlier formalization credited in Section~\ref{sec:verification}.
+
+\begin{thebibliography}{OAI26}
+
+\bibitem[Bao26]{Bao26}
+baobingzhang, \emph{Lean formalization, Erd\H{o}s 936 conditional on abc},
+\href{https://github.com/baobingzhang/jsp-000778-erdos936-lean}{project repository}, version 1.0.0, 2026.
+See also \href{https://github.com/TheJustinSunPrize/awards/pull/541}{pull request 541} of \texttt{TheJustinSunPrize/awards}.
+
+\bibitem[CP16]{CP16}
+D.~Cushing and J.~E.~Pascoe, \emph{Powerful numbers and the ABC-conjecture},
+preprint, 2016, \href{https://arxiv.org/abs/1611.01192}{arXiv:1611.01192}.
+
+\bibitem[Cr20]{Cr20}
+P.~A.~CrowdMath, \emph{Applications of the abc conjecture to powerful numbers},
+preprint, 2020, \href{https://arxiv.org/abs/2005.07321}{arXiv:2005.07321}.
+
+\bibitem[EP]{EP936}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#936}, \url{https://www.erdosproblems.com/936}.
+
+\bibitem[Er76]{Er76}
+P.~Erd\H{o}s, \emph{Problems and results on number theoretic properties of consecutive integers and related questions},
+in \emph{Proceedings of the Fifth Manitoba Conference on Numerical Mathematics} (Univ. Manitoba, Winnipeg, 1975),
+Congress. Numer. \textbf{XVI}, Utilitas Math., Winnipeg, 1976, 25--44.
+
+\bibitem[FC]{FC}
+Formal Conjectures contributors, \emph{Erd\H{o}s Problem 936}, Lean statement,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/936.lean}{formal-conjectures}, revision \lean{9bc65da}.
+
+\bibitem[LtS]{LtS}
+Left to Solve contributors, \emph{open-math-agents}, Lean proofs,
+\href{https://github.com/lefttosolve2/open-math-agents}{project repository}, 2026.
+Pull requests 8690, 10475, 10729 and 17902.
+
+\bibitem[OAI26]{OAI26}
+OpenAI, \emph{The abc conjecture}, preprint, 11 December 2026, with a Lean formalization,
+\href{https://github.com/openai/math}{\texttt{openai/math}}, revision \lean{0a7d702}, released 12 December 2026.
+
+\bibitem[Ove93]{Ove93}
+M.~Overholt, \emph{The Diophantine equation \(n! + 1 = m^2\)},
+Bull. London Math. Soc. \textbf{25} (1993), 104.
+
+\bibitem[Pri26]{Pri26}
+M.~V.~Prizmic, \emph{Erd\H{o}s problems whose conditional resolutions become unconditional if Alp\"oge's December 2026 announcement holds: a status record, with a Lean bridge to the formal abc statement},
+preprint, 8 December 2026, \href{https://doi.org/10.5281/zenodo.24979508}{doi:10.5281/zenodo.24979508}.
+
+\bibitem[Sen26]{Sen26}
+senamakel, \emph{Implications: abc gives Erd\H{o}s 936 (all four variants) and the factorial variant of Erd\H{o}s 977},
+\href{https://github.com/senamakel/conjectures-lean/pull/4}{pull request 4} of \texttt{senamakel/conjectures-lean}, 26 November 2026.
+
+\bibitem[Svy26]{Svy26}
+Svyable, \emph{Erd\H{o}s Tier 0 reductions as conditionals on single-\(\varepsilon\) abc},
+\href{https://github.com/Svyable/erdos-tier0-abc}{project repository}, 2026.
+See also \href{https://github.com/Svyable/erdos-936}{\texttt{Svyable/erdos-936}}.
+
+\end{thebibliography}
+\end{document}

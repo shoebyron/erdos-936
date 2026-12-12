@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Erdős Problem 936: powerful values of 2^n ± 1 and n! ± 1: Lean proof and audit"
+type: software
+authors:
+  - name: "Excession"
+    website: "https://exsn.org"
+repository-code: "https://github.com/shoebyron/erdos-936"
+url: "https://exsn.org"
+license: MIT
+keywords:
+  - Erdos problem 936
+  - powerful numbers
+  - abc conjecture
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Erdős Problem 936: powerful values of 2^n ± 1 and n! ± 1"
+  authors:
+    - name: "Excession"
+  year: 2026
+  month: 12
+  url: "https://github.com/shoebyron/erdos-936"
